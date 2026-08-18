@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & FAQ - FreshBite</title>
+  <meta name="description" content="Get in touch with FreshBite customer support for order queries, refund assistance, or restaurant partnerships." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-icon-btn menu-toggle-btn" aria-label="Open Navigation Drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge-icon">
+          <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+        </div>
+        Fresh<span>Bite</span>
+      </a>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="menu.html?id=res-1" class="nav-link">Menu</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="account.html" class="nav-link account-nav-link" aria-label="User Account">
+        <span class="material-symbols-outlined">person</span>
+        <span>User Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer-panel" aria-label="Mobile Menu">
+      <div class="drawer-header">
+        <div class="brand-logo">
+          <div class="brand-badge-icon">
+            <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+          </div>
+          Fresh<span>Bite</span>
+        </div>
+        <button class="header-icon-btn drawer-close-btn" aria-label="Close Menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="drawer-user-card">
+        <img src="images/placeholder.svg" alt="User Profile" class="drawer-avatar" id="drawer-avatar" />
+        <div>
+          <div style="font-weight: 700; font-size: 15px;" id="drawer-user-name">User</div>
+          <div style="font-size: 12px; color: var(--on-surface-variant);" id="drawer-user-email"></div>
+        </div>
+      </div>
+
+      <ul class="drawer-nav-list">
+        <li class="drawer-nav-item"><a href="index.html"><span class="material-symbols-outlined">home</span> Home</a></li>
+        <li class="drawer-nav-item"><a href="restaurants.html"><span class="material-symbols-outlined">storefront</span> Restaurants</a></li>
+        <li class="drawer-nav-item"><a href="menu.html?id=res-1"><span class="material-symbols-outlined">menu_book</span> Full Menu</a></li>
+        <li class="drawer-nav-item"><a href="cart.html"><span class="material-symbols-outlined">shopping_bag</span> Cart & Checkout</a></li>
+        <li class="drawer-nav-item"><a href="account.html"><span class="material-symbols-outlined">person</span> User Account</a></li>
+        <li class="drawer-nav-item"><a href="about.html"><span class="material-symbols-outlined">info</span> About Us</a></li>
+        <li class="drawer-nav-item active"><a href="contact.html"><span class="material-symbols-outlined">support_agent</span> Contact & Help</a></li>
+        <li class="drawer-nav-item" id="drawer-auth-item"><a href="login.html"><span class="material-symbols-outlined">lock</span> Login / Register</a></li>
+      </ul>
+
+      <div class="drawer-footer">
+        © 2026 FreshBite India. Premium Culinary Discovery.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content Canvas -->
+  <main class="main-content container" style="max-width: 680px; margin: 0 auto;">
+
+    <!-- Hero Header -->
+    <section style="text-align: center; margin-top: 16px; margin-bottom: 28px;">
+      <h1 class="section-title" style="font-size: 32px; margin-bottom: 6px;">How Can We Help?</h1>
+      <p style="color: var(--on-surface-variant); font-size: 15px;">
+        Our dedicated culinary support team is here to assist you with orders, deliveries, and partner inquiries.
+      </p>
+    </section>
+
+    <!-- 4-Bento Contact Methods Grid -->
+    <section class="section-gap" style="margin-top: 0;">
+      <div style="display: grid; grid-template-columns: 1fr; md:grid-template-columns: 1fr 1fr; gap: 14px;">
+
+        <div class="cart-card" style="display: flex; align-items: flex-start; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--surface-container-low); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="material-symbols-outlined icon-filled">phone_in_talk</span>
+          </div>
+          <div>
+            <h2 style="font-size: 15px; font-weight: 700; color: var(--on-surface);">Phone Support</h2>
+            <p style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">+91 80 4920 1100 / +91 98765 43210</p>
+          </div>
+        </div>
+
+        <div class="cart-card" style="display: flex; align-items: flex-start; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--secondary-container); color: var(--on-secondary-container); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="material-symbols-outlined icon-filled">mail</span>
+          </div>
+          <div>
+            <h2 style="font-size: 15px; font-weight: 700; color: var(--on-surface);">Email Support</h2>
+            <p style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">support@freshbite.in</p>
+          </div>
+        </div>
+
+        <div class="cart-card" style="display: flex; align-items: flex-start; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--surface-container); color: var(--tertiary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="material-symbols-outlined icon-filled">location_on</span>
+          </div>
+          <div>
+            <h2 style="font-size: 15px; font-weight: 700; color: var(--on-surface);">Headquarters</h2>
+            <p style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">42 Culinary Ave, 100 Feet Rd, Indiranagar, Bengaluru, Karnataka 560038</p>
+          </div>
+        </div>
+
+        <div class="cart-card" style="display: flex; align-items: flex-start; gap: 14px;">
+          <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--primary-fixed); color: var(--on-primary-fixed); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="material-symbols-outlined icon-filled">schedule</span>
+          </div>
+          <div>
+            <h2 style="font-size: 15px; font-weight: 700; color: var(--on-surface);">Support Hours</h2>
+            <p style="font-size: 13px; color: var(--on-surface-variant); margin-top: 2px;">Mon - Sun: 8:00 AM - 11:30 PM (All 7 Days)</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Send a Message Interactive Form -->
+    <section class="section-gap">
+      <h2 class="section-title" style="font-size: 22px; margin-bottom: 16px;">Send Us a Message</h2>
+      <form class="cart-card" onsubmit="handleContactSubmit(event)" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="contact-name">Full Name</label>
+          <input type="text" class="form-control" id="contact-name" placeholder="Rahul Sharma" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-email">Email Address</label>
+          <input type="email" class="form-control" id="contact-email" placeholder="rahul@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-subject">Topic / Subject</label>
+          <select class="form-control" id="contact-subject" required>
+            <option value="Order Issue">Order Issue or Delivery Tracking</option>
+            <option value="Refund">Refund / Payment Query</option>
+            <option value="Feedback">General Feedback & Suggestions</option>
+            <option value="Partnership">Restaurant Partnership Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-message">Message</label>
+          <textarea class="form-control" id="contact-message" placeholder="How can our culinary team help you today?" rows="4" style="resize: none;" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Submit Message
+        </button>
+      </form>
+    </section>
+
+    <!-- Frequently Asked Questions (FAQ) Accordion -->
+    <section class="section-gap" id="faq">
+      <h2 class="section-title" style="font-size: 22px; margin-bottom: 16px;">Frequently Asked Questions</h2>
+      <div class="faq-box">
+        <details class="faq-item" open>
+          <summary class="faq-summary">
+            <span>Where is my food order?</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            You can track your order in real-time by going to the <strong>User Account</strong> tab in the navigation bar. You will see live statuses: Order Confirmed, Kitchen Preparing, and Out for Delivery.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>How do I get a refund for an incorrect order?</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            If there was an issue with items or delivery, please select "Refund / Payment Query" in the contact form above, mention your Order ID, and our team will process the refund to your original payment method within 24 hours.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>Do you accommodate allergy and spice requests?</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            Yes! On the dish customization page, you can enter special cooking instructions (e.g. "Less spicy", "No garlic", "Extra green chutney") which are communicated directly to the chef.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>How do I apply discount coupons like FRESH20?</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </summary>
+          <div class="faq-answer">
+            In your Shopping Cart page, enter <strong>FRESH20</strong> or <strong>WELCOME100</strong> into the Promo Code input and click <em>Apply</em> to instantly see your discount deducted from the total.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Location Map Card -->
+    <section class="section-gap">
+      <div style="position: relative; height: 180px; border-radius: var(--radius-xl); overflow: hidden; background-color: var(--surface-container-high); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center;">
+        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80" alt="Bengaluru Culinary Map" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.75;" />
+        <div style="position: absolute; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(4px); padding: 8px 16px; border-radius: var(--radius-full); box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--primary);">
+          <span class="material-symbols-outlined icon-filled">pin_drop</span>
+          <span>Indiranagar Culinary Hub, Bengaluru</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo" style="margin-bottom: 12px;">
+          <div class="brand-badge-icon">
+            <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+          </div>
+          Fresh<span>Bite</span>
+        </div>
+        <p style="font-size: 14px; color: var(--on-surface-variant); line-height: 1.6;">
+          © 2026 FreshBite India. Premium Culinary Discovery and fast doorstep food delivery.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a href="restaurants.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">restaurant</span>
+      <span>Restaurants</span>
+    </a>
+    <a href="cart.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span>Cart</span>
+      <span class="cart-badge" style="display: none; top: 4px; right: 14px;">0</span>
+    </a>
+    <a href="account.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">person</span>
+      <span>User Account</span>
+    </a>
+  </nav>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      const subject = document.getElementById('contact-subject').value;
+
+      showToast('Message Sent!', `Thank you ${name}, our culinary support team will respond to your query regarding "${subject}" within 2 hours.`, 'success');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

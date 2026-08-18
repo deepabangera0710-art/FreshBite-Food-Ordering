@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Account - FreshBite</title>
+  <meta name="description" content="Manage your user account, profile information, saved addresses, favorites, and past orders on FreshBite." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body style="background-color: var(--background);">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-icon-btn menu-toggle-btn" aria-label="Open Navigation Drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge-icon">
+          <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+        </div>
+        Fresh<span>Bite</span>
+      </a>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="menu.html?id=res-1" class="nav-link">Menu</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="account.html" class="nav-link account-nav-link" aria-label="User Account">
+        <span class="material-symbols-outlined">person</span>
+        <span>User Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer-panel" aria-label="Mobile Menu">
+      <div class="drawer-header">
+        <div class="brand-logo">
+          <div class="brand-badge-icon">
+            <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+          </div>
+          Fresh<span>Bite</span>
+        </div>
+        <button class="header-icon-btn drawer-close-btn" aria-label="Close Menu">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="drawer-user-card">
+        <img src="images/placeholder.svg" alt="User Profile" class="drawer-avatar" id="drawer-avatar" />
+        <div>
+          <div style="font-weight: 700; font-size: 15px;" id="drawer-user-name">User</div>
+          <div style="font-size: 12px; color: var(--on-surface-variant);" id="drawer-user-email"></div>
+        </div>
+      </div>
+
+      <ul class="drawer-nav-list">
+        <li class="drawer-nav-item"><a href="index.html"><span class="material-symbols-outlined">home</span> Home</a></li>
+        <li class="drawer-nav-item"><a href="restaurants.html"><span class="material-symbols-outlined">storefront</span> Restaurants</a></li>
+        <li class="drawer-nav-item"><a href="menu.html?id=res-1"><span class="material-symbols-outlined">menu_book</span> Full Menu</a></li>
+        <li class="drawer-nav-item"><a href="cart.html"><span class="material-symbols-outlined">shopping_bag</span> Cart & Checkout</a></li>
+        <li class="drawer-nav-item"><a href="account.html"><span class="material-symbols-outlined">person</span> User Account</a></li>
+        <li class="drawer-nav-item"><a href="about.html"><span class="material-symbols-outlined">info</span> About Us</a></li>
+        <li class="drawer-nav-item"><a href="contact.html"><span class="material-symbols-outlined">support_agent</span> Contact & Help</a></li>
+        <li class="drawer-nav-item" id="drawer-auth-item"><a href="login.html"><span class="material-symbols-outlined">lock</span> Login / Register</a></li>
+      </ul>
+
+      <div class="drawer-footer">
+        © 2026 FreshBite India. Premium Culinary Discovery.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content Canvas -->
+  <main class="main-content container" style="max-width: 680px; margin: 0 auto;">
+
+    <!-- Profile Header Card -->
+    <section class="profile-card" style="margin-top: 16px;">
+      <div class="avatar-wrapper">
+        <img src="images/placeholder.svg" alt="User Profile" class="avatar-img" id="user-avatar" />
+        <button class="avatar-edit-btn" onclick="openEditProfileModal()" title="Edit Profile" aria-label="Edit Profile">
+          <span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
+        </button>
+      </div>
+      <h1 class="section-title" style="font-size: 22px; margin-bottom: 2px;" id="user-name"></h1>
+      <p style="color: var(--on-surface-variant); font-size: 14px;" id="user-email"></p>
+      <p style="color: var(--tertiary); font-size: 13px; margin-top: 2px;" id="user-phone"></p>
+
+      <button class="btn btn-outline btn-sm" style="margin-top: 14px;" onclick="openEditProfileModal()">
+        Edit Profile Information
+      </button>
+    </section>
+
+    <!-- Quick Stats Metric Widgets -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number" id="stat-total-orders">0</div>
+        <div class="stat-label">Total Orders</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="stat-active-orders" style="color: var(--success);">0</div>
+        <div class="stat-label">Active</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="stat-wishlist-count">0</div>
+        <div class="stat-label">Favorites</div>
+      </div>
+    </section>
+
+    <!-- Account Navigation Menu -->
+    <section class="account-menu-list">
+      <div class="account-menu-item" onclick="switchAccountTab('orders')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-symbols-outlined" style="color: var(--primary);">receipt_long</span>
+          <span>Order History</span>
+        </div>
+        <span class="material-symbols-outlined" style="color: var(--tertiary);">chevron_right</span>
+      </div>
+
+      <div class="account-menu-item" onclick="switchAccountTab('addresses')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-symbols-outlined" style="color: var(--primary);">location_on</span>
+          <span>Saved Addresses</span>
+        </div>
+        <span class="material-symbols-outlined" style="color: var(--tertiary);">chevron_right</span>
+      </div>
+
+      <div class="account-menu-item" onclick="switchAccountTab('wishlist')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-symbols-outlined" style="color: var(--primary);">favorite</span>
+          <span>My Wishlist & Favorites</span>
+        </div>
+        <span class="material-symbols-outlined" style="color: var(--tertiary);">chevron_right</span>
+      </div>
+
+      <div class="account-menu-item" onclick="switchAccountTab('settings')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-symbols-outlined" style="color: var(--primary);">settings</span>
+          <span>Account Settings</span>
+        </div>
+        <span class="material-symbols-outlined" style="color: var(--tertiary);">chevron_right</span>
+      </div>
+
+      <div class="account-menu-item logout" onclick="handleLogout()">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="material-symbols-outlined">logout</span>
+          <span style="font-weight: 600;">Logout</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab View 1: Order History (Active) -->
+    <section id="tab-orders" style="margin-top: 32px; display: block;">
+      <h2 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 16px;">
+        Recent Orders
+      </h2>
+      <div id="orders-list-container" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Tab View 2: Saved Addresses -->
+    <section id="tab-addresses" style="margin-top: 32px; display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700;">Saved Delivery Addresses</h2>
+        <button class="btn btn-primary btn-sm" onclick="openAddAddressModal()">+ Add Address</button>
+      </div>
+      <div id="addresses-list-container" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Tab View 3: Wishlist / Favorites -->
+    <section id="tab-wishlist" style="margin-top: 32px; display: none;">
+      <h2 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 16px;">
+        My Favorite Dishes
+      </h2>
+      <div id="wishlist-list-container" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Tab View 4: Account Settings -->
+    <section id="tab-settings" style="margin-top: 32px; display: none;">
+      <h2 style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; margin-bottom: 16px;">
+        Notification & Privacy Settings
+      </h2>
+      <div class="cart-card" style="display: flex; flex-direction: column; gap: 16px;">
+        <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <div>
+            <div style="font-weight: 600; font-size: 15px;">Order Updates via WhatsApp</div>
+            <div style="font-size: 13px; color: var(--on-surface-variant);">Receive live delivery tracking on WhatsApp</div>
+          </div>
+          <input type="checkbox" checked style="accent-color: var(--primary); width: 20px; height: 20px;" />
+        </label>
+        <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+          <div>
+            <div style="font-weight: 600; font-size: 15px;">Promotional SMS & Discounts</div>
+            <div style="font-size: 13px; color: var(--on-surface-variant);">Get notified about 20% off festival discounts</div>
+          </div>
+          <input type="checkbox" checked style="accent-color: var(--primary); width: 20px; height: 20px;" />
+        </label>
+        <button class="btn btn-outline" style="margin-top: 10px;" onclick="showToast('Settings Saved', 'Your preferences have been saved.', 'success')">Save Preferences</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Edit Profile -->
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile Information</h3>
+        <button class="header-icon-btn" onclick="closeEditProfileModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="handleSaveProfile(event)" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="edit-name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="edit-email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-control" id="edit-phone" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top: 10px;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Address -->
+  <div class="modal-overlay" id="add-address-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Delivery Address</h3>
+        <button class="header-icon-btn" onclick="closeAddAddressModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="handleSaveNewAddress(event)" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label">Address Label</label>
+          <input type="text" class="form-control" id="addr-label" placeholder="e.g. Home, Office, Gym" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Street Address</label>
+          <input type="text" class="form-control" id="addr-line1" placeholder="Flat/House No., Building, Street" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Locality / Landmark</label>
+          <input type="text" class="form-control" id="addr-line2" placeholder="Locality, Landmark" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" id="addr-city" placeholder="Bengaluru" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pincode</label>
+            <input type="text" class="form-control" id="addr-pincode" placeholder="560001" pattern="[0-9]{6}" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top: 10px;">Save Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a href="restaurants.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">restaurant</span>
+      <span>Restaurants</span>
+    </a>
+    <a href="cart.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span>Cart</span>
+      <span class="cart-badge" style="display: none; top: 4px; right: 14px;">0</span>
+    </a>
+    <a href="account.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">person</span>
+      <span>User Account</span>
+    </a>
+  </nav>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+    function checkAuthAndInit() {
+      const user = getCurrentUser();
+      if (!user) {
+        window.location.replace('login.html?redirect=account.html');
+        return false;
+      }
+
+      renderUserProfile();
+      renderOrderHistory();
+      renderSavedAddresses();
+      renderWishlist();
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', checkAuthAndInit);
+    window.addEventListener('pageshow', checkAuthAndInit);
+
+    function renderUserProfile() {
+      const user = getCurrentUser();
+      if (!user) {
+        window.location.replace('login.html?redirect=account.html');
+        return;
+      }
+
+      document.getElementById('user-name').textContent = user.name || 'User';
+      document.getElementById('user-email').textContent = user.email || '';
+      document.getElementById('user-phone').textContent = user.phone || '+91 98765 43210';
+      
+      const userAvatarEl = document.getElementById('user-avatar');
+      if (userAvatarEl) {
+        const avatarUrl = user.avatar || (typeof getUserAvatar === 'function' ? getUserAvatar(user) : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || 'U')}&background=ff6b35&color=fff&size=400`);
+        userAvatarEl.src = avatarUrl;
+        userAvatarEl.alt = user.name || 'User Avatar';
+      }
+
+      if (typeof syncDrawerUserProfile === 'function') {
+        syncDrawerUserProfile();
+      }
+
+      // Stats
+      const orders = getOrders();
+      const statOrders = document.getElementById('stat-total-orders');
+      const statActive = document.getElementById('stat-active-orders');
+      const statWishlist = document.getElementById('stat-wishlist-count');
+
+      if (statOrders) statOrders.textContent = orders.length;
+      if (statActive) statActive.textContent = orders.filter(o => o.status === 'Preparing').length;
+      if (statWishlist) statWishlist.textContent = (user.wishlist || []).length;
+    }
+
+    function renderOrderHistory() {
+      const orders = getOrders();
+      const container = document.getElementById('orders-list-container');
+
+      if (!container) return;
+
+      if (!orders || orders.length === 0) {
+        container.innerHTML = `
+          <div class="cart-card empty-state">
+            <span class="material-symbols-outlined" style="font-size: 36px; color: var(--tertiary);">receipt_long</span>
+            <p style="margin-top: 8px; font-weight: 500;">No past orders found.</p>
+            <a href="restaurants.html" class="btn btn-outline btn-sm" style="margin-top: 12px;">Explore Restaurants</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => `
+        <div class="cart-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700;">${order.restaurantName || 'FreshBite Partner'}</h3>
+                <span class="badge" style="background-color: ${order.status === 'Delivered' ? 'var(--secondary-container)' : 'var(--primary-fixed)'}; color: ${order.status === 'Delivered' ? 'var(--on-secondary-container)' : 'var(--primary)'}; font-size: 11px;">
+                  ${order.status}
+                </span>
+              </div>
+              <div style="font-size: 12px; color: var(--on-surface-variant); margin-top: 2px;">
+                ${order.date} • Order #${order.id}
+              </div>
+            </div>
+            <span style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--on-surface);">${formatPrice(order.total)}</span>
+          </div>
+
+          <div style="padding: 10px 0; border-top: 1px dashed var(--border-subtle); border-bottom: 1px dashed var(--border-subtle); margin-bottom: 12px; font-size: 13px; color: var(--on-surface-variant);">
+            ${order.items.map(it => `${it.quantity}x ${it.name}`).join(', ')}
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-outline btn-sm" style="flex: 1;" onclick="viewOrderTracking('${order.id}')">
+              View Tracking
+            </button>
+            <button class="btn btn-primary btn-sm" style="flex: 1;" onclick="handleReorder('${order.id}')">
+              Reorder
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSavedAddresses() {
+      const user = getCurrentUser();
+      const container = document.getElementById('addresses-list-container');
+      if (!container) return;
+
+      if (!user || !user.savedAddresses || user.savedAddresses.length === 0) {
+        container.innerHTML = `
+          <div class="cart-card empty-state">
+            <span class="material-symbols-outlined" style="font-size: 36px; color: var(--tertiary);">location_off</span>
+            <p style="margin-top: 8px;">No saved delivery addresses yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = user.savedAddresses.map(addr => `
+        <div class="cart-card" style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">location_on</span>
+              <strong style="font-size: 15px;">${addr.label}</strong>
+              ${addr.isDefault ? `<span class="badge badge-info" style="font-size: 10px;">DEFAULT</span>` : ''}
+            </div>
+            <p style="font-size: 13px; color: var(--on-surface-variant); margin-top: 4px;">${addr.line1}, ${addr.line2 || ''}, ${addr.city} - ${addr.pincode}</p>
+          </div>
+          <button onclick="removeAddress('${addr.id}')" style="color: var(--error);" title="Delete address" aria-label="Delete address">
+            <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderWishlist() {
+      const user = getCurrentUser();
+      const container = document.getElementById('wishlist-list-container');
+      if (!container) return;
+
+      const wishlistIds = (user && Array.isArray(user.wishlist)) ? user.wishlist : [];
+      const favDishes = FRESHBITE_DATA.dishes.filter(d => wishlistIds.includes(d.id));
+
+      if (favDishes.length === 0) {
+        container.innerHTML = `
+          <div class="cart-card empty-state">
+            <span class="material-symbols-outlined" style="font-size: 36px; color: var(--tertiary);">favorite_border</span>
+            <p style="margin-top: 8px;">No favorite dishes saved yet.</p>
+            <a href="restaurants.html" class="btn btn-outline btn-sm" style="margin-top: 12px;">Browse Menu</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = favDishes.map(dish => `
+        <div class="cart-card" style="display: flex; gap: 14px; align-items: center;">
+          <img src="${dish.image}" alt="${dish.name}" style="width: 70px; height: 70px; border-radius: var(--radius-md); object-fit: cover;" onerror="this.src='images/placeholder.svg'" />
+          <div style="flex: 1;">
+            <h4 style="font-size: 15px; font-weight: 700;">${dish.name}</h4>
+            <div style="font-size: 12px; color: var(--on-surface-variant);">${dish.restaurantName}</div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 4px;">${formatPrice(dish.price)}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="addToCart(FRESHBITE_DATA.dishes.find(d => d.id === '${dish.id}')); showToast('Added to Cart', '${dish.name} moved to cart.', 'success');">
+            Add to Cart
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function switchAccountTab(tabName) {
+      document.getElementById('tab-orders').style.display = tabName === 'orders' ? 'block' : 'none';
+      document.getElementById('tab-addresses').style.display = tabName === 'addresses' ? 'block' : 'none';
+      document.getElementById('tab-wishlist').style.display = tabName === 'wishlist' ? 'block' : 'none';
+      document.getElementById('tab-settings').style.display = tabName === 'settings' ? 'block' : 'none';
+    }
+
+    function handleReorder(orderId) {
+      const orders = getOrders();
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.items.forEach(it => {
+          const matchedDish = FRESHBITE_DATA.dishes.find(d => d.name === it.name) || FRESHBITE_DATA.dishes[0];
+          addToCart(matchedDish, null, [], '', it.quantity || 1);
+        });
+        showToast('Items Added to Cart', 'Reorder items added to your cart.', 'success');
+        setTimeout(() => { window.location.href = 'cart.html'; }, 600);
+      }
+    }
+
+    function viewOrderTracking(orderId) {
+      const orders = getOrders();
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        showOrderSuccessModal(order);
+      }
+    }
+
+    function openEditProfileModal() {
+      const user = getCurrentUser();
+      document.getElementById('edit-name').value = user.name;
+      document.getElementById('edit-email').value = user.email;
+      document.getElementById('edit-phone').value = user.phone || '+91 98765 43210';
+      document.getElementById('edit-profile-modal').classList.add('open');
+    }
+
+    function closeEditProfileModal() {
+      document.getElementById('edit-profile-modal').classList.remove('open');
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('edit-name').value;
+      const email = document.getElementById('edit-email').value;
+      const phone = document.getElementById('edit-phone').value;
+
+      updateProfile({ name, email, phone });
+      closeEditProfileModal();
+      renderUserProfile();
+      showToast('Profile Updated', 'Your profile details have been saved.', 'success');
+    }
+
+    function openAddAddressModal() {
+      // Clear previous values
+      ['addr-label','addr-line1','addr-line2','addr-city','addr-pincode'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('add-address-modal').classList.add('open');
+    }
+
+    function closeAddAddressModal() {
+      document.getElementById('add-address-modal').classList.remove('open');
+    }
+
+    function handleSaveNewAddress(e) {
+      e.preventDefault();
+      const label = document.getElementById('addr-label').value.trim();
+      const line1 = document.getElementById('addr-line1').value.trim();
+      const line2 = document.getElementById('addr-line2').value.trim();
+      const city = document.getElementById('addr-city').value.trim();
+      const pincode = document.getElementById('addr-pincode').value.trim();
+
+      const user = getCurrentUser();
+      if (!user.savedAddresses) user.savedAddresses = [];
+      user.savedAddresses.push({
+        id: `addr-${Date.now()}`,
+        label, line1,
+        line2: line2 || 'Whitefield',
+        city: city || 'Bengaluru',
+        state: 'Karnataka',
+        pincode: pincode || '560066',
+        phone: user.phone || '+91 98765 43210',
+        isDefault: user.savedAddresses.length === 0
+      });
+      saveCurrentUser(user);
+      closeAddAddressModal();
+      renderSavedAddresses();
+      showToast('Address Added', `${label} address has been saved.`, 'success');
+    }
+
+    function removeAddress(id) {
+      const user = getCurrentUser();
+      user.savedAddresses = user.savedAddresses.filter(a => a.id !== id);
+      saveCurrentUser(user);
+      renderSavedAddresses();
+      showToast('Address Removed', 'Address removed from your profile.', 'info');
+    }
+
+    function handleLogout() {
+      if (confirm('Are you sure you want to log out?')) {
+        logoutUser();
+      }
+    }
+  </script>
+</body>
+</html>

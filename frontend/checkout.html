@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Payment - FreshBite</title>
+  <meta name="description" content="Secure checkout with UPI, Card, Net Banking, and Cash on Delivery options." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .fixed-checkout-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 16px var(--margin-mobile);
+      z-index: 100;
+      box-shadow: var(--shadow-bottom-nav);
+    }
+    @media (min-width: 768px) {
+      .fixed-checkout-bar {
+        max-width: 600px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        padding: 18px 32px;
+      }
+    }
+  </style>
+</head>
+<body style="padding-bottom: 120px; background-color: var(--background);">
+
+  <!-- Checkout Top App Bar -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-icon-btn" onclick="window.history.back()" aria-label="Go Back">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: var(--primary);">
+        Checkout
+      </div>
+    </div>
+    <div class="header-right">
+      <span style="font-size: 13px; font-weight: 600; color: var(--success); display: flex; align-items: center; gap: 4px;">
+        <span class="material-symbols-outlined" style="font-size: 16px;">lock</span> Secure
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Checkout Content Canvas -->
+  <main class="main-content container" style="max-width: 640px; margin: 0 auto;">
+
+    <!-- Progress Stepper -->
+    <section class="checkout-stepper" aria-label="Checkout Progress">
+      <div class="step-item completed" id="step-node-1">
+        <div class="step-number"><span class="material-symbols-outlined icon-filled" style="font-size: 16px;">check</span></div>
+        <span class="step-title">Address</span>
+      </div>
+      <div class="step-divider active"></div>
+      <div class="step-item active" id="step-node-2">
+        <div class="step-number">2</div>
+        <span class="step-title">Payment</span>
+      </div>
+      <div class="step-divider"></div>
+      <div class="step-item" id="step-node-3">
+        <div class="step-number">3</div>
+        <span class="step-title">Review</span>
+      </div>
+    </section>
+
+    <!-- 1. Delivery Address Card -->
+    <section class="cart-card" style="margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 14px;">
+        <h2 style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; color: var(--on-surface);">Delivery Address</h2>
+        <button class="btn-outline btn-sm" onclick="openAddressModal()" style="font-size: 12px; font-weight: 700; color: var(--primary);">CHANGE / EDIT</button>
+      </div>
+
+      <div style="display: flex; align-items: flex-start; gap: 14px;">
+        <span class="material-symbols-outlined" style="color: var(--primary); margin-top: 2px;">location_on</span>
+        <div>
+          <div style="font-weight: 700; font-size: 15px;" id="selected-address-label">Home</div>
+          <p style="font-size: 14px; color: var(--on-surface-variant); margin-top: 2px;" id="selected-address-line1">
+            Flat 402, Green Glen Layout, Outer Ring Road
+          </p>
+          <p style="font-size: 14px; color: var(--on-surface-variant);" id="selected-address-line2">
+            Bellandur, Bengaluru, Karnataka - 560103
+          </p>
+          <p style="font-size: 13px; color: var(--tertiary); margin-top: 4px;" id="selected-address-phone">
+            Phone: +91 98765 43210
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Delivery Time Selection -->
+    <section class="cart-card" style="margin-bottom: 20px;">
+      <h2 style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 14px;">
+        Delivery Time
+      </h2>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <label class="payment-option-card active" id="delivery-time-asap" onclick="selectDeliveryTime('asap')">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: var(--on-surface);">
+              <span class="material-symbols-outlined" style="color: var(--primary-container);">bolt</span> ASAP Delivery
+            </div>
+            <span style="font-size: 12px; color: var(--on-surface-variant);">Estimated 30-40 min</span>
+          </div>
+          <input type="radio" name="delivery_time" value="ASAP (30-40 min)" checked style="accent-color: var(--primary);" />
+        </label>
+
+        <label class="payment-option-card" id="delivery-time-schedule" onclick="selectDeliveryTime('schedule')">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: var(--on-surface);">
+              <span class="material-symbols-outlined" style="color: var(--tertiary);">schedule</span> Schedule
+            </div>
+            <span style="font-size: 12px; color: var(--on-surface-variant);">Select Time Slot</span>
+          </div>
+          <input type="radio" name="delivery_time" value="Scheduled (Evening 8 PM)" style="accent-color: var(--primary);" />
+        </label>
+      </div>
+    </section>
+
+    <!-- 3. Payment Method Selection (Indian Context: UPI, Card, Net Banking, COD) -->
+    <section class="cart-card" style="margin-bottom: 20px;">
+      <h2 style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 14px;">
+        Payment Method
+      </h2>
+
+      <!-- UPI Option (Primary) -->
+      <label class="payment-option-card active" id="payment-upi-opt" onclick="selectPaymentMethod('UPI')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: var(--radius-md); background-color: var(--surface-container-low); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+            <span class="material-symbols-outlined">qr_code_scanner</span>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 15px;">UPI (Google Pay / PhonePe / Paytm)</div>
+            <div style="font-size: 12px; color: var(--on-surface-variant);">Fast, secure instant payment via Any UPI App</div>
+          </div>
+        </div>
+        <input type="radio" name="payment_method" value="UPI (Google Pay / PhonePe)" checked style="accent-color: var(--primary);" />
+      </label>
+
+      <!-- Simulated UPI Input (Visible when UPI chosen) -->
+      <div id="upi-input-container" style="margin: -4px 0 14px 0; padding: 12px; background-color: var(--surface-container-low); border-radius: var(--radius-md); display: block;">
+        <label style="font-size: 12px; font-weight: 600; color: var(--on-surface-variant);">Enter UPI ID / VPA</label>
+        <div style="display: flex; gap: 8px; margin-top: 4px;">
+          <input type="text" class="form-control" id="upi-id-input" value="alexmercer@okhdfcbank" placeholder="yourname@upi" />
+          <button class="btn btn-outline btn-sm" onclick="showToast('UPI Verified', 'UPI ID is valid and active.', 'success')" style="flex-shrink: 0;">Verify</button>
+        </div>
+      </div>
+
+      <!-- Credit / Debit Card -->
+      <label class="payment-option-card" id="payment-card-opt" onclick="selectPaymentMethod('Card')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: var(--radius-md); background-color: var(--surface-container-low); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+            <span class="material-symbols-outlined">credit_card</span>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 15px;">Credit / Debit Card</div>
+            <div style="font-size: 12px; color: var(--on-surface-variant);">Visa, Mastercard, RuPay cards accepted</div>
+          </div>
+        </div>
+        <input type="radio" name="payment_method" value="Credit/Debit Card" style="accent-color: var(--primary);" />
+      </label>
+
+      <!-- Cash on Delivery (COD) -->
+      <label class="payment-option-card" id="payment-cod-opt" onclick="selectPaymentMethod('COD')">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: var(--radius-md); background-color: var(--surface-container-low); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+            <span class="material-symbols-outlined">payments</span>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 15px;">Cash on Delivery (COD)</div>
+            <div style="font-size: 12px; color: var(--on-surface-variant);">Pay with cash or UPI QR at your doorstep</div>
+          </div>
+        </div>
+        <input type="radio" name="payment_method" value="Cash on Delivery (COD)" style="accent-color: var(--primary);" />
+      </label>
+    </section>
+
+    <!-- 4. Order Summary Review Breakdown -->
+    <section class="cart-card" style="margin-bottom: 20px;">
+      <h2 style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 14px;">
+        Order Items Review
+      </h2>
+
+      <!-- Items List -->
+      <div id="checkout-items-list" style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-subtle); margin-bottom: 14px;">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Financial Totals -->
+      <div class="cart-summary-line">
+        <span>Item Subtotal</span>
+        <span id="chk-subtotal">₹0.00</span>
+      </div>
+
+      <div class="cart-summary-line">
+        <span>Delivery Partner Fee</span>
+        <span id="chk-delivery">₹35.00</span>
+      </div>
+
+      <div class="cart-summary-line">
+        <span>Taxes & Restaurant Charges (5%)</span>
+        <span id="chk-taxes">₹0.00</span>
+      </div>
+
+      <div class="cart-summary-line" id="chk-discount-row" style="display: none; color: var(--success); font-weight: 600;">
+        <span>Coupon Discount</span>
+        <span id="chk-discount">-₹0.00</span>
+      </div>
+
+      <div class="cart-summary-line total">
+        <span>Total Payable</span>
+        <span class="total-val" id="chk-total">₹0.00</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Place Order Bar -->
+  <div class="fixed-checkout-bar">
+    <button class="btn btn-primary btn-lg btn-full" id="btn-place-order" onclick="handlePlaceOrder()">
+      <span id="place-order-label">Place Order • ₹0.00</span>
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </div>
+
+  <!-- Modal: Edit / Change Delivery Address -->
+  <div class="modal-overlay" id="address-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Select Delivery Address</h3>
+        <button class="header-icon-btn" onclick="closeAddressModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="address-options-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+        <!-- Injected via JS -->
+      </div>
+
+      <button class="btn btn-outline btn-full" onclick="showNewAddressForm()" id="btn-toggle-new-addr">
+        <span class="material-symbols-outlined">add</span> Add New Address
+      </button>
+
+      <!-- New Address Form (Hidden by default) -->
+      <form id="new-address-form" style="display: none; flex-direction: column; gap: 10px; margin-top: 16px;" onsubmit="handleSaveNewAddress(event)">
+        <input type="text" class="form-control" id="new-addr-label" placeholder="Address Label (e.g. Home, Office, Friend's Place)" required />
+        <input type="text" class="form-control" id="new-addr-line1" placeholder="Flat / House No., Building Name, Street" required />
+        <input type="text" class="form-control" id="new-addr-line2" placeholder="Locality, Area, Landmark" required />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <input type="text" class="form-control" id="new-addr-city" placeholder="City" value="Bengaluru" required />
+          <input type="text" class="form-control" id="new-addr-pincode" placeholder="Pincode" value="560103" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Save & Select Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+    let selectedPayment = 'UPI (Google Pay / PhonePe)';
+    let selectedDeliveryTiming = 'ASAP (30-40 min)';
+    let currentAddress = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = getCart();
+      if (!cart || cart.length === 0) {
+        showToast('Cart is Empty', 'Please add some food before proceeding to checkout.', 'error');
+        setTimeout(() => { window.location.href = 'restaurants.html'; }, 1000);
+        return;
+      }
+
+      // Check Authentication
+      const user = getCurrentUser();
+      if (!user) {
+        showToast('Sign In Required', 'Please sign in to proceed with checkout.', 'info');
+        setTimeout(() => {
+          window.location.href = 'login.html?redirect=checkout.html';
+        }, 500);
+        return;
+      }
+
+      // Initialize User & Address
+      if (user.savedAddresses && user.savedAddresses.length > 0) {
+        currentAddress = user.savedAddresses.find(a => a.isDefault) || user.savedAddresses[0];
+        updateSelectedAddressUI();
+      } else {
+        const labelEl = document.getElementById('selected-address-label');
+        const line1El = document.getElementById('selected-address-line1');
+        if (labelEl) labelEl.textContent = 'No Address Selected';
+        if (line1El) line1El.textContent = 'Click "Change / Add" to enter your delivery address.';
+      }
+
+      renderCheckoutSummary();
+    });
+
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      const itemsContainer = document.getElementById('checkout-items-list');
+
+      if (itemsContainer) {
+        itemsContainer.innerHTML = cart.map(item => `
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+            <div>
+              <span style="font-weight: 700;">${item.quantity}x</span>
+              <span style="color: var(--on-surface); font-weight: 500; margin-left: 4px;">${item.name}</span>
+              <div style="font-size: 12px; color: var(--on-surface-variant); margin-left: 20px;">
+                ${item.size ? `Size: ${item.size}` : ''}
+              </div>
+            </div>
+            <span style="font-weight: 700; color: var(--on-surface);">${formatPrice(item.unitPrice * item.quantity)}</span>
+          </div>
+        `).join('');
+      }
+
+      const totals = getCartTotals();
+      document.getElementById('chk-subtotal').textContent = formatPrice(totals.subtotal);
+      document.getElementById('chk-delivery').textContent = totals.deliveryFee === 0 ? 'FREE' : formatPrice(totals.deliveryFee);
+      document.getElementById('chk-taxes').textContent = formatPrice(totals.taxes);
+      document.getElementById('chk-total').textContent = formatPrice(totals.total);
+      document.getElementById('place-order-label').textContent = `Place Order • ${formatPrice(totals.total)}`;
+
+      const discountRow = document.getElementById('chk-discount-row');
+      const discountVal = document.getElementById('chk-discount');
+      if (totals.appliedCoupon && totals.discount > 0) {
+        if (discountRow) discountRow.style.display = 'flex';
+        if (discountVal) discountVal.textContent = `-${formatPrice(totals.discount)}`;
+      } else {
+        if (discountRow) discountRow.style.display = 'none';
+      }
+    }
+
+    function selectPaymentMethod(type) {
+      document.querySelectorAll('input[name="payment_method"]').forEach(r => r.checked = false);
+      const upiContainer = document.getElementById('upi-input-container');
+
+      const cardUPI = document.getElementById('payment-upi-opt');
+      const cardCard = document.getElementById('payment-card-opt');
+      const cardCOD = document.getElementById('payment-cod-opt');
+
+      cardUPI.classList.remove('active');
+      cardCard.classList.remove('active');
+      cardCOD.classList.remove('active');
+
+      if (type === 'UPI') {
+        cardUPI.classList.add('active');
+        cardUPI.querySelector('input').checked = true;
+        selectedPayment = 'UPI (Google Pay / PhonePe)';
+        if (upiContainer) upiContainer.style.display = 'block';
+      } else if (type === 'Card') {
+        cardCard.classList.add('active');
+        cardCard.querySelector('input').checked = true;
+        selectedPayment = 'Credit/Debit Card';
+        if (upiContainer) upiContainer.style.display = 'none';
+      } else if (type === 'COD') {
+        cardCOD.classList.add('active');
+        cardCOD.querySelector('input').checked = true;
+        selectedPayment = 'Cash on Delivery (COD)';
+        if (upiContainer) upiContainer.style.display = 'none';
+      }
+    }
+
+    function selectDeliveryTime(type) {
+      const asap = document.getElementById('delivery-time-asap');
+      const sched = document.getElementById('delivery-time-schedule');
+
+      asap.classList.remove('active');
+      sched.classList.remove('active');
+
+      if (type === 'asap') {
+        asap.classList.add('active');
+        asap.querySelector('input').checked = true;
+        selectedDeliveryTiming = 'ASAP (30-40 min)';
+      } else {
+        sched.classList.add('active');
+        sched.querySelector('input').checked = true;
+        selectedDeliveryTiming = 'Scheduled Delivery (Evening)';
+      }
+    }
+
+    function updateSelectedAddressUI() {
+      if (!currentAddress) return;
+      document.getElementById('selected-address-label').textContent = currentAddress.label;
+      document.getElementById('selected-address-line1').textContent = currentAddress.line1;
+      document.getElementById('selected-address-line2').textContent = `${currentAddress.line2 || ''}, ${currentAddress.city} - ${currentAddress.pincode}`;
+      document.getElementById('selected-address-phone').textContent = `Phone: ${currentAddress.phone || '+91 98765 43210'}`;
+    }
+
+    function openAddressModal() {
+      const user = getCurrentUser();
+      const listContainer = document.getElementById('address-options-list');
+      if (listContainer && user.savedAddresses) {
+        listContainer.innerHTML = user.savedAddresses.map((addr, idx) => `
+          <div class="payment-option-card ${currentAddress && currentAddress.id === addr.id ? 'active' : ''}" onclick="pickAddress('${addr.id}')">
+            <div style="display: flex; align-items: flex-start; gap: 10px;">
+              <span class="material-symbols-outlined" style="color: var(--primary); margin-top: 2px;">location_on</span>
+              <div>
+                <strong style="font-size: 14px;">${addr.label}</strong>
+                <div style="font-size: 13px; color: var(--on-surface-variant);">${addr.line1}, ${addr.city} ${addr.pincode}</div>
+              </div>
+            </div>
+            <input type="radio" name="addr_pick" ${currentAddress && currentAddress.id === addr.id ? 'checked' : ''} style="accent-color: var(--primary);" />
+          </div>
+        `).join('');
+      }
+      document.getElementById('address-modal').classList.add('open');
+    }
+
+    function closeAddressModal() {
+      document.getElementById('address-modal').classList.remove('open');
+    }
+
+    function pickAddress(id) {
+      const user = getCurrentUser();
+      currentAddress = user.savedAddresses.find(a => a.id === id);
+      updateSelectedAddressUI();
+      closeAddressModal();
+      showToast('Address Updated', `Delivery set to ${currentAddress.label}.`, 'info');
+    }
+
+    function showNewAddressForm() {
+      const form = document.getElementById('new-address-form');
+      const btn = document.getElementById('btn-toggle-new-addr');
+      if (form) {
+        const isHidden = form.style.display === 'none' || form.style.display === '';
+        form.style.display = isHidden ? 'flex' : 'none';
+        if (btn) btn.textContent = isHidden ? '✕ Cancel' : '+ Add New Address';
+      }
+    }
+
+    function handleSaveNewAddress(e) {
+      e.preventDefault();
+      const label = document.getElementById('new-addr-label').value;
+      const line1 = document.getElementById('new-addr-line1').value;
+      const line2 = document.getElementById('new-addr-line2').value;
+      const city = document.getElementById('new-addr-city').value;
+      const pincode = document.getElementById('new-addr-pincode').value;
+
+      const user = getCurrentUser();
+      const newAddr = {
+        id: `addr-${Date.now()}`,
+        label, line1, line2, city, state: 'Karnataka', pincode,
+        phone: user.phone || '+91 98765 43210',
+        isDefault: false
+      };
+
+      user.savedAddresses.push(newAddr);
+      saveCurrentUser(user);
+      currentAddress = newAddr;
+      updateSelectedAddressUI();
+      closeAddressModal();
+      showToast('New Address Saved', `${label} saved and selected.`, 'success');
+    }
+
+    function handlePlaceOrder() {
+      if (!currentAddress) {
+        showToast('Address Required', 'Please select or add a delivery address first.', 'error');
+        openAddressModal();
+        return;
+      }
+
+      const fullAddress = `${currentAddress.line1}, ${currentAddress.line2 || ''}, ${currentAddress.city} ${currentAddress.pincode}`;
+
+      const checkoutPayload = {
+        paymentMethod: selectedPayment,
+        deliveryTime: selectedDeliveryTiming,
+        address: fullAddress
+      };
+
+      const result = processCheckoutOrder(checkoutPayload);
+      if (result.success) {
+        showOrderSuccessModal(result.order);
+      } else {
+        showToast('Order Failed', result.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

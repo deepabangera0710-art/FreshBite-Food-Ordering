@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Details - FreshBite</title>
+  <meta name="description" content="Customize your favorite Indian dish with sizes, add-ons, and special cooking instructions." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .fixed-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding: 16px var(--margin-mobile);
+      z-index: 100;
+      box-shadow: var(--shadow-bottom-nav);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .fixed-bottom-bar {
+        max-width: 800px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        padding: 16px 28px;
+      }
+    }
+  </style>
+</head>
+<body style="padding-bottom: 90px; background-color: var(--background);">
+
+  <!-- Contextual Top Nav (Hero Overlay) -->
+  <div class="product-hero">
+    <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=1200&q=80" alt="Dish Hero" id="dish-img" onerror="this.src='images/placeholder.svg'" />
+    <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, transparent 40%, rgba(0,0,0,0.6) 100%);"></div>
+
+    <div class="product-hero-nav">
+      <button class="product-nav-btn" onclick="window.history.back()" aria-label="Go Back">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <div style="display: flex; gap: 8px;">
+        <button class="product-nav-btn" id="product-fav-btn" onclick="toggleProductFav()" aria-label="Favorite">
+          <span class="material-symbols-outlined">favorite</span>
+        </button>
+        <button class="product-nav-btn" onclick="navigator.clipboard.writeText(window.location.href); showToast('Link Copied', 'Dish link copied to clipboard!', 'info');" aria-label="Share">
+          <span class="material-symbols-outlined">share</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlapping Info Sheet Canvas -->
+  <main class="product-sheet">
+
+    <!-- Title & Primary Price Info -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px;">
+      <div>
+        <p style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;" id="dish-restaurant-name">
+          THE ROYAL TANDOOR
+        </p>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="food-type-icon non-veg" id="dish-veg-badge"></span>
+          <h1 class="section-title" id="dish-name" style="font-size: 26px; line-height: 1.2;">Butter Chicken Royale</h1>
+        </div>
+      </div>
+      <div style="font-family: var(--font-heading); font-size: 24px; font-weight: 800; color: var(--primary); white-space: nowrap;" id="dish-price">
+        ₹360.00
+      </div>
+    </div>
+
+    <!-- Metadata Badges -->
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; font-size: 13px; color: var(--on-surface-variant);">
+      <div class="badge-rating" style="padding: 4px 10px;">
+        <span class="material-symbols-outlined icon-filled">star</span>
+        <span id="dish-rating">4.9</span>
+        <span style="color: var(--tertiary);" id="dish-reviews">(420 reviews)</span>
+      </div>
+      <span>•</span>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <span class="material-symbols-outlined" style="font-size: 16px;">schedule</span>
+        <span id="dish-preptime">25 min prep</span>
+      </div>
+      <span>•</span>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <span class="material-symbols-outlined" style="font-size: 16px; color: var(--primary-container);">local_fire_department</span>
+        <span id="dish-calories">680 cal</span>
+      </div>
+    </div>
+
+    <!-- Description & Allergen Info -->
+    <div style="padding-top: 16px; border-top: 1px solid var(--border-subtle); margin-bottom: 24px;">
+      <h2 style="font-family: var(--font-heading); font-size: 17px; font-weight: 700; margin-bottom: 8px;">Description</h2>
+      <p style="color: var(--on-surface-variant); font-size: 15px; line-height: 1.6;" id="dish-desc">
+        Tender tandoor-roasted chicken simmered in a velvety tomato, butter, and cashew gravy infused with dried fenugreek.
+      </p>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;" id="allergens-container">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Size Customization Options -->
+    <div class="product-option-group" id="size-options-group">
+      <div class="option-group-title">
+        <span>Portion Size</span>
+        <span class="badge badge-info" style="font-size: 11px;">REQUIRED</span>
+      </div>
+      <div class="size-pill-grid" id="size-pills-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Add Extras / Add-ons -->
+    <div class="product-option-group" id="addons-group">
+      <div class="option-group-title">
+        <span>Add Extras & Sides</span>
+        <span style="font-size: 12px; color: var(--on-surface-variant); font-weight: 500;">Optional</span>
+      </div>
+      <div id="addons-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+    <!-- Special Cooking Instructions -->
+    <div class="product-option-group">
+      <div class="option-group-title">
+        <span>Special Cooking Instructions</span>
+      </div>
+      <textarea class="form-control" id="special-instructions" placeholder="e.g. Make it spicy, less oil, extra green chutney..." rows="3" style="resize: none;"></textarea>
+    </div>
+
+    <!-- Related Dishes Carousel -->
+    <div class="product-option-group" style="border-bottom: none; margin-bottom: 30px;">
+      <div class="option-group-title">
+        <span>You Might Also Like</span>
+      </div>
+      <div class="categories-slider" id="related-dishes-container" style="gap: 16px;">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Actions Bar (Quantity + Add to Cart + Buy Now) -->
+  <div class="fixed-bottom-bar">
+    <!-- Quantity Stepper -->
+    <div class="quantity-stepper">
+      <button class="stepper-btn" onclick="changeQty(-1)" aria-label="Decrease Quantity">-</button>
+      <span class="stepper-val" id="qty-val">1</span>
+      <button class="stepper-btn" onclick="changeQty(1)" aria-label="Increase Quantity">+</button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display: flex; gap: 8px; flex: 1;">
+      <button class="btn btn-outline" style="flex: 1;" onclick="handleAddToCart()">
+        Add to Cart
+      </button>
+      <button class="btn btn-primary" style="flex: 1.5; font-weight: 700;" onclick="handleBuyNow()">
+        <span id="buy-now-label">Buy Now • ₹360.00</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentDish = null;
+    let selectedQuantity = 1;
+    let selectedSize = null;
+    let selectedAddOns = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dishId = getParam('id') || 'dish-1';
+      currentDish = FRESHBITE_DATA.dishes.find(d => d.id === dishId) || FRESHBITE_DATA.dishes[0];
+
+      // Populate Dish Details
+      document.getElementById('dish-name').textContent = currentDish.name;
+      document.getElementById('dish-restaurant-name').textContent = currentDish.restaurantName;
+      document.getElementById('dish-desc').textContent = currentDish.description;
+      document.getElementById('dish-rating').textContent = currentDish.rating;
+      document.getElementById('dish-reviews').textContent = `(${currentDish.reviewsCount} reviews)`;
+      document.getElementById('dish-preptime').textContent = `${currentDish.prepTime} prep`;
+      document.getElementById('dish-calories').textContent = `${currentDish.calories} cal`;
+      document.getElementById('dish-img').src = currentDish.image;
+
+      // Veg/Non-Veg Badge
+      const vegBadge = document.getElementById('dish-veg-badge');
+      if (vegBadge) {
+        vegBadge.className = `food-type-icon ${currentDish.isVeg ? 'veg' : 'non-veg'}`;
+      }
+
+      // Wishlist check
+      if (isWishlisted(currentDish.id)) {
+        document.getElementById('product-fav-btn').classList.add('active');
+      }
+
+      // Render Allergens
+      const allergensBox = document.getElementById('allergens-container');
+      if (allergensBox && currentDish.allergens) {
+        allergensBox.innerHTML = currentDish.allergens.map(alg => `
+          <span class="badge" style="background-color: var(--surface-container); color: var(--on-surface); font-size: 12px;">
+            <span class="material-symbols-outlined" style="font-size: 14px;">info</span> Contains ${alg}
+          </span>
+        `).join('');
+      }
+
+      // Render Sizes
+      renderSizeOptions();
+
+      // Render Add-ons
+      renderAddOns();
+
+      // Render Related Recommendations
+      renderRelatedDishes();
+
+      // Initial price calculation
+      updateCalculatedPrice();
+    });
+
+    function toggleProductFav() {
+      if (!currentDish) return;
+      const isFav = toggleWishlist(currentDish.id);
+      const btn = document.getElementById('product-fav-btn');
+      if (btn) btn.classList.toggle('active', isFav);
+    }
+
+    function renderSizeOptions() {
+      const container = document.getElementById('size-pills-container');
+      if (!container) return;
+
+      const sizes = currentDish.sizes && currentDish.sizes.length > 0 
+        ? currentDish.sizes 
+        : [{ label: 'Standard Portion', extra: 0 }];
+
+      selectedSize = sizes[0];
+
+      container.innerHTML = sizes.map((size, index) => `
+        <div class="size-pill ${index === 0 ? 'active' : ''}" onclick="selectSize(${index})">
+          <span>${size.label}</span>
+          <span style="font-size: 12px; color: var(--primary);">${size.extra > 0 ? `+ ${formatPrice(size.extra)}` : 'Base Price'}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectSize(index) {
+      const sizes = currentDish.sizes || [{ label: 'Standard Portion', extra: 0 }];
+      selectedSize = sizes[index];
+      
+      const pills = document.querySelectorAll('#size-pills-container .size-pill');
+      pills.forEach((p, i) => p.classList.toggle('active', i === index));
+
+      updateCalculatedPrice();
+    }
+
+    function renderAddOns() {
+      const container = document.getElementById('addons-container');
+      if (!container) return;
+
+      if (!currentDish.addOns || currentDish.addOns.length === 0) {
+        container.innerHTML = `<p style="font-size: 13px; color: var(--tertiary);">No additional add-ons for this dish.</p>`;
+        return;
+      }
+
+      container.innerHTML = currentDish.addOns.map((addon, index) => `
+        <div class="extra-addon-row" onclick="toggleAddon(${index}, this)">
+          <div style="display: flex; align-items: center;">
+            <div class="checkbox-custom">
+              <span class="material-symbols-outlined icon-filled" style="font-size: 14px; display: none;">check</span>
+            </div>
+            <span style="font-size: 14px; font-weight: 500;">${addon.name}</span>
+          </div>
+          <span style="font-size: 14px; font-weight: 700; color: var(--on-surface-variant);">+${formatPrice(addon.price)}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleAddon(index, element) {
+      const addon = currentDish.addOns[index];
+      const existingIdx = selectedAddOns.findIndex(a => a.name === addon.name);
+
+      const checkIcon = element.querySelector('.checkbox-custom span');
+
+      if (existingIdx > -1) {
+        selectedAddOns.splice(existingIdx, 1);
+        element.classList.remove('active');
+        if (checkIcon) checkIcon.style.display = 'none';
+      } else {
+        selectedAddOns.push(addon);
+        element.classList.add('active');
+        if (checkIcon) checkIcon.style.display = 'block';
+      }
+
+      updateCalculatedPrice();
+    }
+
+    function changeQty(delta) {
+      selectedQuantity = Math.max(1, selectedQuantity + delta);
+      document.getElementById('qty-val').textContent = selectedQuantity;
+      updateCalculatedPrice();
+    }
+
+    function updateCalculatedPrice() {
+      if (!currentDish) return;
+
+      let unitPrice = currentDish.price;
+      if (selectedSize && selectedSize.extra) {
+        unitPrice += selectedSize.extra;
+      }
+      selectedAddOns.forEach(a => {
+        unitPrice += a.price;
+      });
+
+      const total = unitPrice * selectedQuantity;
+      const buyLabel = document.getElementById('buy-now-label');
+      const priceDisplay = document.getElementById('dish-price');
+      if (buyLabel) buyLabel.textContent = `Buy Now • ${formatPrice(total)}`;
+      if (priceDisplay) priceDisplay.textContent = formatPrice(unitPrice);
+    }
+
+    function handleAddToCart() {
+      const instructions = document.getElementById('special-instructions').value.trim();
+      addToCart(currentDish, selectedSize, selectedAddOns, instructions, selectedQuantity);
+    }
+
+    function handleBuyNow() {
+      const instructions = document.getElementById('special-instructions').value.trim();
+      addToCart(currentDish, selectedSize, selectedAddOns, instructions, selectedQuantity);
+      window.location.href = 'checkout.html';
+    }
+
+    function renderRelatedDishes() {
+      const container = document.getElementById('related-dishes-container');
+      if (!container) return;
+
+      const related = FRESHBITE_DATA.dishes.filter(d => d.id !== currentDish.id).slice(0, 5);
+      container.innerHTML = related.map(item => `
+        <div style="min-width: 160px; max-width: 160px; flex-shrink: 0; cursor: pointer;" onclick="window.location.href='product.html?id=${item.id}'">
+          <div style="width: 100%; height: 120px; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 8px; box-shadow: var(--shadow-level-1);">
+            <img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='images/placeholder.svg'" />
+          </div>
+          <div style="font-size: 14px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 2px;">${formatPrice(item.price)}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

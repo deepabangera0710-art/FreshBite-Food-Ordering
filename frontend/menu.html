@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Menu - FreshBite</title>
+  <meta name="description" content="Explore delicious authentic dishes, customization options, and order fresh food online." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .menu-nav-sticky {
+      position: sticky;
+      top: 64px;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 40;
+      padding: 10px var(--margin-mobile);
+      box-shadow: 0 2px 8px rgba(45, 27, 18, 0.04);
+      margin: 0 calc(-1 * var(--margin-mobile)) 24px;
+    }
+    @media (min-width: 768px) {
+      .menu-nav-sticky {
+        top: 76px;
+        margin: 0 0 32px 0;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body style="padding-bottom: 130px;">
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-icon-btn" onclick="window.history.back()" aria-label="Go Back">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge-icon">
+          <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+        </div>
+        Fresh<span>Bite</span>
+      </a>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="menu.html?id=res-1" class="nav-link">Menu</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="account.html" class="nav-link account-nav-link" aria-label="User Account">
+        <span class="material-symbols-outlined">person</span>
+        <span>User Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Menu Content -->
+  <main class="main-content container">
+
+    <!-- Restaurant Header Banner -->
+    <div style="position: relative; width: 100%; height: 220px; border-radius: var(--radius-xl); overflow: hidden; background-color: #151c27; margin-top: 12px;" id="res-banner-box">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Restaurant Cover" style="width: 100%; height: 100%; object-fit: cover;" id="res-banner-img" />
+      <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 70%);"></div>
+      <button class="restaurant-fav-btn" style="top: 16px; right: 16px;" id="res-fav-btn" onclick="toggleRestaurantFav()" aria-label="Favorite Restaurant">
+        <span class="material-symbols-outlined">favorite</span>
+      </button>
+    </div>
+
+    <!-- Restaurant Details Card -->
+    <div style="background-color: #ffffff; border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-level-1); border: 1px solid var(--border-subtle); margin-top: -24px; position: relative; z-index: 10; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px;">
+        <h1 class="section-title" id="res-name" style="font-size: 26px;">The Royal Tandoor</h1>
+        <div class="badge-rating" style="padding: 6px 12px; font-size: 14px;">
+          <span class="material-symbols-outlined icon-filled">star</span>
+          <span id="res-rating">4.8</span>
+          <span style="color: var(--tertiary); font-size: 12px;" id="res-reviews">(1.4k reviews)</span>
+        </div>
+      </div>
+
+      <p style="color: var(--on-surface-variant); font-size: 15px; margin-bottom: 16px;" id="res-cuisine">
+        North Indian • Mughlai • Kebabs • Tandoori
+      </p>
+
+      <!-- Restaurant Meta Row -->
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 16px; font-size: 14px; color: var(--on-surface-variant);">
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">schedule</span>
+          <span id="res-time">25-35 min</span>
+        </div>
+        <span>•</span>
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <span class="material-symbols-outlined" style="font-size: 18px; color: var(--success);">two_wheeler</span>
+          <span id="res-delivery">Delivery: ₹35</span>
+        </div>
+        <span>•</span>
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <span class="material-symbols-outlined" style="font-size: 18px; color: var(--tertiary);">location_on</span>
+          <span id="res-location">Indiranagar, Bengaluru (2.5 km)</span>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--on-surface-variant); line-height: 1.6;" id="res-description">
+        Master chefs preparing authentic tandoori delicacies, rich buttery gravies, and aromatic charcoal-grilled kebabs in traditional clay ovens.
+      </p>
+    </div>
+
+    <!-- Sticky Menu Category Navigation & Veg/Non-Veg Filter -->
+    <div class="menu-nav-sticky">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+        <div class="categories-slider" id="menu-categories-tabs" style="margin: 0; padding: 0; flex: 1;">
+          <button class="category-pill active" data-category="all">All Items</button>
+          <button class="category-pill" data-category="recommended">Recommended</button>
+          <button class="category-pill" data-category="biryani">Biryani</button>
+          <button class="category-pill" data-category="north-indian">Main Course</button>
+          <button class="category-pill" data-category="pizza">Pizzas</button>
+          <button class="category-pill" data-category="burgers">Burgers</button>
+          <button class="category-pill" data-category="desserts">Desserts</button>
+          <button class="category-pill" data-category="beverages">Beverages</button>
+        </div>
+
+        <!-- Veg Only Toggle -->
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0; background-color: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius-full);">
+          <input type="checkbox" id="veg-only-toggle" style="accent-color: #16A34A; width: 16px; height: 16px;" />
+          <span class="food-type-icon veg"></span>
+          <span>Veg Only</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Dishes Section Header -->
+    <div class="section-header">
+      <div>
+        <h2 class="section-title" id="current-category-title">All Dishes</h2>
+        <p class="section-subtitle" id="dish-count-label">Showing dishes from this restaurant</p>
+      </div>
+    </div>
+
+    <!-- Food Menu Grid -->
+    <section class="food-grid" id="dishes-list-container">
+      <!-- Injected dynamically via JS -->
+    </section>
+
+  </main>
+
+  <!-- Floating View Cart Checkout Bar (Shown when Cart has items) -->
+  <div class="floating-cart-bar" id="floating-cart-bar" style="display: none;">
+    <div class="floating-cart-card" onclick="window.location.href='cart.html'">
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-size: 12px; opacity: 0.9;" id="floating-cart-items-count">2 items</span>
+        <span style="font-family: var(--font-heading); font-size: 20px; font-weight: 800;" id="floating-cart-total-price">₹440.00</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px;">
+        <span>View Cart</span>
+        <span class="material-symbols-outlined">shopping_bag</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a href="restaurants.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">restaurant</span>
+      <span>Restaurants</span>
+    </a>
+    <a href="cart.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span>Cart</span>
+      <span class="cart-badge" style="display: none; top: 4px; right: 14px;">0</span>
+    </a>
+    <a href="account.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">person</span>
+      <span>User Account</span>
+    </a>
+  </nav>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentRestaurant = null;
+    let selectedCategory = 'all';
+    let isVegOnly = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const restaurantId = getParam('id') || 'res-1';
+      currentRestaurant = FRESHBITE_DATA.restaurants.find(r => r.id === restaurantId) || FRESHBITE_DATA.restaurants[0];
+
+      // Populate Restaurant Info
+      document.getElementById('res-name').textContent = currentRestaurant.name;
+      document.getElementById('res-cuisine').textContent = currentRestaurant.cuisine;
+      document.getElementById('res-rating').textContent = currentRestaurant.rating;
+      document.getElementById('res-reviews').textContent = `(${currentRestaurant.reviewsCount} reviews)`;
+      document.getElementById('res-time').textContent = currentRestaurant.deliveryTime;
+      document.getElementById('res-delivery').textContent = currentRestaurant.deliveryFee === 0 ? 'Free Delivery' : `Delivery: ${formatPrice(currentRestaurant.deliveryFee)}`;
+      document.getElementById('res-location').textContent = `${currentRestaurant.location} (${currentRestaurant.distance})`;
+      document.getElementById('res-description').textContent = currentRestaurant.description;
+      document.getElementById('res-banner-img').src = currentRestaurant.bannerImage || currentRestaurant.image;
+
+      if (isWishlisted(currentRestaurant.id)) {
+        document.getElementById('res-fav-btn').classList.add('active');
+      }
+
+      // Initialize tabs
+      setupMenuTabs();
+      setupVegToggle();
+
+      // Render dishes
+      renderDishes();
+      updateFloatingCartBar();
+    });
+
+    function toggleRestaurantFav() {
+      if (!currentRestaurant) return;
+      const isFav = toggleWishlist(currentRestaurant.id);
+      const btn = document.getElementById('res-fav-btn');
+      if (btn) btn.classList.toggle('active', isFav);
+    }
+
+    function setupMenuTabs() {
+      const tabs = document.querySelectorAll('#menu-categories-tabs .category-pill');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          selectedCategory = tab.getAttribute('data-category');
+          document.getElementById('current-category-title').textContent = tab.textContent;
+          renderDishes();
+        });
+      });
+    }
+
+    function setupVegToggle() {
+      const vegToggle = document.getElementById('veg-only-toggle');
+      if (vegToggle) {
+        vegToggle.addEventListener('change', (e) => {
+          isVegOnly = e.target.checked;
+          renderDishes();
+        });
+      }
+    }
+
+    function renderDishes() {
+      let dishes = FRESHBITE_DATA.dishes;
+
+      // Category filter: 'all' shows only this restaurant's dishes; other categories show cross-restaurant
+      if (selectedCategory === 'all') {
+        dishes = dishes.filter(d => d.restaurantId === currentRestaurant.id);
+      } else if (selectedCategory === 'recommended') {
+        dishes = dishes.filter(d => d.restaurantId === currentRestaurant.id && d.rating >= 4.8);
+        // Fallback: show all highly rated if restaurant has none
+        if (dishes.length === 0) {
+          dishes = FRESHBITE_DATA.dishes.filter(d => d.rating >= 4.8);
+        }
+      } else {
+        // Show matching category dishes from current restaurant first, then others
+        const restaurantDishes = dishes.filter(d => d.restaurantId === currentRestaurant.id && d.category === selectedCategory);
+        const otherDishes = dishes.filter(d => d.restaurantId !== currentRestaurant.id && d.category === selectedCategory);
+        dishes = [...restaurantDishes, ...otherDishes];
+      }
+
+      // Veg filter
+      if (isVegOnly) {
+        dishes = dishes.filter(d => d.isVeg === true);
+      }
+
+      const container = document.getElementById('dishes-list-container');
+      const countLabel = document.getElementById('dish-count-label');
+      if (countLabel) countLabel.textContent = `Showing ${dishes.length} dish${dishes.length === 1 ? '' : 'es'}`;
+
+      if (dishes.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon"><span class="material-symbols-outlined">restaurant</span></div>
+            <h3 style="font-family: var(--font-heading); font-size: 18px;">No items found in this section</h3>
+            <p style="color: var(--on-surface-variant); font-size: 14px;">Try selecting a different category or uncheck Veg Only.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dishes.map(dish => `
+        <div class="food-card" onclick="window.location.href='product.html?id=${dish.id}'">
+          <div class="food-info">
+            <div>
+              <div class="food-title-row">
+                <span class="food-type-icon ${dish.isVeg ? 'veg' : 'non-veg'}" title="${dish.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+                <h4 class="food-title">${dish.name}</h4>
+              </div>
+              <p class="food-desc">${dish.description}</p>
+              <div class="food-rating-pill">
+                <span class="material-symbols-outlined text-[14px]" style="color: var(--rating-gold); font-variation-settings: 'FILL' 1;">star</span>
+                <span>${dish.rating} (${dish.reviewsCount})</span>
+              </div>
+            </div>
+            <div class="food-price-row">
+              <span class="food-price">${formatPrice(dish.price)}</span>
+              <button class="btn-add-food" onclick="event.stopPropagation(); handleAddDish('${dish.id}');">
+                Add +
+              </button>
+            </div>
+          </div>
+          <div class="food-image-box">
+            <img src="${dish.image}" alt="${dish.name}" onerror="this.src='images/placeholder.svg'" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddDish(dishId) {
+      const dish = FRESHBITE_DATA.dishes.find(d => d.id === dishId);
+      if (dish) {
+        addToCart(dish);
+        updateFloatingCartBar();
+      }
+    }
+
+    function updateFloatingCartBar() {
+      const bar = document.getElementById('floating-cart-bar');
+      const countEl = document.getElementById('floating-cart-items-count');
+      const totalEl = document.getElementById('floating-cart-total-price');
+
+      if (!bar) return;
+
+      const count = getCartCount();
+      const totals = getCartTotals();
+
+      if (count > 0) {
+        bar.style.display = 'block';
+        if (countEl) countEl.textContent = `${count} item${count > 1 ? 's' : ''}`;
+        if (totalEl) totalEl.textContent = formatPrice(totals.total);
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

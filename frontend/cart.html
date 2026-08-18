@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart - FreshBite</title>
+  <meta name="description" content="Review your delicious items, apply discount coupons, and proceed to secure checkout." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="header-icon-btn" onclick="window.history.back()" aria-label="Go Back">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge-icon">
+          <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+        </div>
+        Fresh<span>Bite</span>
+      </a>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="restaurants.html" class="nav-link">Restaurants</a>
+      <a href="menu.html?id=res-1" class="nav-link">Menu</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="cart.html" class="header-icon-btn" aria-label="Shopping Cart" style="color: var(--primary);">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" style="display: none;">0</span>
+      </a>
+      <a href="account.html" class="nav-link account-nav-link" aria-label="User Account">
+        <span class="material-symbols-outlined">person</span>
+        <span>User Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Cart Content -->
+  <main class="main-content container">
+
+    <div class="section-header" style="margin-top: 16px; margin-bottom: 24px;">
+      <div>
+        <h1 class="section-title" style="font-size: 28px;">Your Shopping Cart</h1>
+        <p class="section-subtitle" id="cart-restaurant-name">Selected culinary delights</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="btn-clear-cart" onclick="handleClearCart()" style="display: none;">
+        <span class="material-symbols-outlined" style="font-size: 16px;">delete_sweep</span> Clear All
+      </button>
+    </div>
+
+    <!-- Active Cart Layout (Grid of Items + Order Summary) -->
+    <div class="cart-layout" id="active-cart-view" style="display: none;">
+
+      <!-- Left Column: Cart Items List -->
+      <section>
+        <div class="cart-card" id="cart-items-container" style="display: flex; flex-direction: column;">
+          <!-- Cart rows injected via JS -->
+        </div>
+
+        <!-- Upsell Recommendations Section -->
+        <div style="margin-top: 36px;">
+          <h2 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; margin-bottom: 16px;">
+            Complete your meal with these favorites
+          </h2>
+          <div class="categories-slider" id="upsells-container" style="gap: 16px;">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Order Summary & Checkout Action -->
+      <aside>
+        <div class="cart-card" style="position: sticky; top: 96px;">
+          <h2 style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 16px;">
+            Order Summary
+          </h2>
+
+          <!-- Promo Code Input Form -->
+          <div class="promo-box">
+            <input type="text" class="promo-input" id="promo-code-input" placeholder="Enter coupon (e.g. FRESH20)" />
+            <button class="btn btn-primary btn-sm" onclick="handleApplyPromo()" style="padding: 10px 16px;">Apply</button>
+          </div>
+
+          <!-- Applied Coupon Tag -->
+          <div id="applied-coupon-tag" style="display: none; align-items: center; justify-content: space-between; background-color: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="material-symbols-outlined" style="font-size: 16px;">local_offer</span>
+              <span id="coupon-name-label">FRESH20 Applied</span>
+            </div>
+            <button onclick="handleRemoveCoupon()" style="color: var(--error); font-size: 12px; font-weight: 700;">Remove</button>
+          </div>
+
+          <!-- Calculations -->
+          <div class="cart-summary-line">
+            <span>Item Subtotal</span>
+            <span id="summary-subtotal">₹0.00</span>
+          </div>
+
+          <div class="cart-summary-line">
+            <span>Delivery Partner Fee</span>
+            <span id="summary-delivery">₹35.00</span>
+          </div>
+
+          <div class="cart-summary-line">
+            <span>Taxes & Restaurant Charges (5%)</span>
+            <span id="summary-taxes">₹0.00</span>
+          </div>
+
+          <div class="cart-summary-line" id="summary-discount-row" style="display: none; color: var(--success); font-weight: 600;">
+            <span>Coupon Discount</span>
+            <span id="summary-discount">-₹0.00</span>
+          </div>
+
+          <div class="cart-summary-line total">
+            <span>To Pay</span>
+            <span class="total-val" id="summary-total">₹0.00</span>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-full" style="margin-top: 20px;" onclick="window.location.href='checkout.html'">
+            Proceed to Checkout
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="empty-cart-view" class="empty-state" style="display: none; margin: 40px auto; max-width: 480px;">
+      <div class="empty-state-icon">
+        <span class="material-symbols-outlined" style="font-size: 40px;">shopping_basket</span>
+      </div>
+      <h2 style="font-family: var(--font-heading); font-size: 22px; font-weight: 700; margin-bottom: 8px;">Your cart is empty</h2>
+      <p style="color: var(--on-surface-variant); font-size: 15px; margin-bottom: 24px;">
+        Looks like you haven't added any delicious food yet. Discover the best dishes from our curated restaurant partners.
+      </p>
+      <a href="restaurants.html" class="btn btn-primary btn-lg">
+        Explore Restaurants
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo" style="margin-bottom: 12px;">
+          <div class="brand-badge-icon">
+            <span class="material-symbols-outlined" style="font-size: 20px;">restaurant</span>
+          </div>
+          Fresh<span>Bite</span>
+        </div>
+        <p style="font-size: 14px; color: var(--on-surface-variant); line-height: 1.6;">
+          © 2026 FreshBite India. Premium Culinary Discovery and fast doorstep food delivery.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="restaurants.html">Restaurants</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="account.html">Account</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a href="restaurants.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">restaurant</span>
+      <span>Restaurants</span>
+    </a>
+    <a href="cart.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">shopping_cart</span>
+      <span>Cart</span>
+      <span class="cart-badge" style="display: none; top: 4px; right: 14px;">0</span>
+    </a>
+    <a href="account.html" class="bottom-nav-item">
+      <span class="material-symbols-outlined">person</span>
+      <span>User Account</span>
+    </a>
+  </nav>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartUI();
+      renderUpsells();
+    });
+
+    function renderCartUI() {
+      const cart = getCart();
+      const activeView = document.getElementById('active-cart-view');
+      const emptyView = document.getElementById('empty-cart-view');
+      const clearBtn = document.getElementById('btn-clear-cart');
+      const container = document.getElementById('cart-items-container');
+
+      if (!cart || cart.length === 0) {
+        if (activeView) activeView.style.display = 'none';
+        if (emptyView) emptyView.style.display = 'flex';
+        if (clearBtn) clearBtn.style.display = 'none';
+        return;
+      }
+
+      if (activeView) activeView.style.display = 'grid';
+      if (emptyView) emptyView.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+
+      // Set restaurant name in header
+      const resNameEl = document.getElementById('cart-restaurant-name');
+      if (resNameEl && cart[0]) {
+        resNameEl.textContent = `Ordering from ${cart[0].restaurantName || 'FreshBite'}`;
+      }
+
+      // Render Cart Items
+      if (container) {
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item-row">
+            <img src="${item.image}" alt="${item.name}" class="cart-item-img" onerror="this.src='images/placeholder.svg'" />
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <span class="food-type-icon ${item.isVeg ? 'veg' : 'non-veg'}"></span>
+                    <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--on-surface);">${item.name}</h3>
+                  </div>
+                  <button onclick="handleRemoveItem('${item.cartItemId}')" style="color: var(--tertiary);" title="Remove item" aria-label="Remove item">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+                  </button>
+                </div>
+                <div style="font-size: 12px; color: var(--on-surface-variant); margin-top: 2px;">
+                  Portion: <strong>${item.size || 'Standard'}</strong>
+                  ${item.addOns && item.addOns.length > 0 ? `• Extras: ${item.addOns.map(a => a.name).join(', ')}` : ''}
+                </div>
+                ${item.specialInstructions ? `<div style="font-size: 11px; color: var(--primary); margin-top: 2px;">Note: "${item.specialInstructions}"</div>` : ''}
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                <span style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary);">${formatPrice(item.unitPrice * item.quantity)}</span>
+                <div class="quantity-stepper">
+                  <button class="stepper-btn" onclick="handleUpdateQty('${item.cartItemId}', -1)" aria-label="Decrease Quantity">-</button>
+                  <span class="stepper-val">${item.quantity}</span>
+                  <button class="stepper-btn" onclick="handleUpdateQty('${item.cartItemId}', 1)" aria-label="Increase Quantity">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Update Financial Summary
+      const totals = getCartTotals();
+      document.getElementById('summary-subtotal').textContent = formatPrice(totals.subtotal);
+      document.getElementById('summary-delivery').textContent = totals.deliveryFee === 0 ? 'FREE' : formatPrice(totals.deliveryFee);
+      document.getElementById('summary-taxes').textContent = formatPrice(totals.taxes);
+      document.getElementById('summary-total').textContent = formatPrice(totals.total);
+
+      const discountRow = document.getElementById('summary-discount-row');
+      const discountVal = document.getElementById('summary-discount');
+      const couponTag = document.getElementById('applied-coupon-tag');
+      const couponLabel = document.getElementById('coupon-name-label');
+
+      if (totals.appliedCoupon && totals.discount > 0) {
+        if (discountRow) discountRow.style.display = 'flex';
+        if (discountVal) discountVal.textContent = `-${formatPrice(totals.discount)}`;
+        if (couponTag) couponTag.style.display = 'flex';
+        if (couponLabel) couponLabel.textContent = `${totals.appliedCoupon.code} Applied (${totals.appliedCoupon.description})`;
+      } else {
+        if (discountRow) discountRow.style.display = 'none';
+        if (couponTag) couponTag.style.display = 'none';
+      }
+    }
+
+    function handleUpdateQty(cartItemId, delta) {
+      updateQuantity(cartItemId, delta);
+      renderCartUI();
+    }
+
+    function handleRemoveItem(cartItemId) {
+      removeFromCart(cartItemId);
+      renderCartUI();
+    }
+
+    function handleClearCart() {
+      if (confirm('Are you sure you want to clear your cart?')) {
+        clearCart();
+        renderCartUI();
+      }
+    }
+
+    function handleApplyPromo() {
+      const input = document.getElementById('promo-code-input');
+      if (!input) return;
+      const res = applyCoupon(input.value);
+      if (res.success) {
+        showToast('Coupon Applied!', res.message, 'success');
+        input.value = '';
+        renderCartUI();
+      } else {
+        showToast('Invalid Coupon', res.message, 'error');
+      }
+    }
+
+    function handleRemoveCoupon() {
+      removeCoupon();
+      showToast('Coupon Removed', 'Coupon code has been removed.', 'info');
+      renderCartUI();
+    }
+
+    function renderUpsells() {
+      const container = document.getElementById('upsells-container');
+      if (!container) return;
+
+      const upsells = FRESHBITE_DATA.dishes.filter(d => d.category === 'desserts' || d.category === 'beverages' || d.category === 'north-indian').slice(0, 4);
+
+      container.innerHTML = upsells.map(item => `
+        <div style="min-width: 180px; max-width: 180px; flex-shrink: 0; background-color: #ffffff; border-radius: var(--radius-xl); padding: 12px; box-shadow: var(--shadow-level-1); border: 1px solid var(--border-subtle);">
+          <div style="width: 100%; height: 110px; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 8px;">
+            <img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='images/placeholder.svg'" />
+          </div>
+          <div style="font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--primary);">${formatPrice(item.price)}</span>
+            <button class="btn-round" style="background-color: var(--surface-container-low); color: var(--primary-container);" onclick="addToCart(FRESHBITE_DATA.dishes.find(d => d.id === '${item.id}')); renderCartUI();" title="Add to cart" aria-label="Add to cart">
+              <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

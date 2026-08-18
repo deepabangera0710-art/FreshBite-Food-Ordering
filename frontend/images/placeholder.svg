@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <rect width="400" height="300" fill="#f0f3ff"/>
+  <circle cx="200" cy="130" r="60" fill="#fbd9ca" opacity="0.6"/>
+  <path d="M170 145C170 125 183 110 200 110C217 110 230 125 230 145H170Z" fill="#ff6b35"/>
+  <rect x="160" y="148" width="80" height="8" rx="4" fill="#ab3500"/>
+  <circle cx="185" cy="130" r="4" fill="#ffffff"/>
+  <circle cx="215" cy="130" r="4" fill="#ffffff"/>
+  <path d="M190 138Q200 145 210 138" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <text x="200" y="210" font-family="'Montserrat', sans-serif" font-size="16" font-weight="600" fill="#594139" text-anchor="middle">FreshBite Culinary</text>
+  <text x="200" y="232" font-family="'Inter', sans-serif" font-size="12" fill="#8d7168" text-anchor="middle">Delicious Food Delivered</text>
+</svg>
