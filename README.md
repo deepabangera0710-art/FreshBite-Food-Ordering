@@ -166,7 +166,7 @@ FreshBite/
 │   │
 │   └── README.md                           # Frontend directory reference documentation
 │
-├── stitch/                                 # Visual design reference specifications (from Google Stitch)
+├── stitch/                             
 │   ├── 01_home/                            # Home screen design specs & screenshots
 │   ├── 02_restaurant_listing/              # Restaurant listing design specs
 │   ├── 03_restaurant_menu/                 # Menu page design specs
