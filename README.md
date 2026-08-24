@@ -158,25 +158,11 @@ FreshBite/
 │   │   └── placeholder.svg                 # SVG Food Placeholder
 │   │
 │   ├── js/
-│   │   ├── data.js                         # Mock Database (Restaurants, Dishes, Categories, Coupons, Demo User)
-│   │   ├── app.js                          # Shared Global Controller (Header, Drawer, Badges, Toasts, Routing)
-│   │   ├── cart.js                         # Cart Engine (Item calculations, Coupon logic, LocalStorage sync)
-│   │   ├── auth.js                         # Authentication & Profile Engine (Sessions, Login/Register, Wishlist)
-│   │   └── checkout.js                     # Checkout & Order Engine (Validation, Payment simulation, Tracking)
-│   │
-│   └── README.md                           # Frontend directory reference documentation
-│
-├                           
-│   
-│  
-│   
-│  
-│   
-│   
-│   
-│   
-│  
-│   
+│      ├── data.js                         # Mock Database (Restaurants, Dishes, Categories, Coupons, Demo User)
+│      ├── app.js                          # Shared Global Controller (Header, Drawer, Badges, Toasts, Routing)
+│      ├── cart.js                         # Cart Engine (Item calculations, Coupon logic, LocalStorage sync)
+│      ├── auth.js                         # Authentication & Profile Engine (Sessions, Login/Register, Wishlist)
+│      └── checkout.js                     # Checkout & Order Engine (Validation, Payment simulation, Tracking)
 │   
 │
 └── README.md                               # Root project documentation & internship evaluation guide
@@ -256,18 +242,8 @@ During the implementation of FreshBite, several key technical challenges were id
    - *Challenge*: Achieving a modern aesthetic matching Google Stitch design specifications without utilizing Tailwind CSS or Bootstrap.
    - *Solution*: Built a structured design system in `css/style.css` leveraging CSS variables, glassmorphic filters, and elevation tiers.
 
----
 
-## 🔗 Project Links
 
-- **GitHub Repository**:
-  [Add GitHub repository URL here]
-
-- **Live Website**:
-  [Add live website URL here]
-
-- **YouTube Demonstration**:
-  [Add YouTube video URL here]
 
 ---
 
