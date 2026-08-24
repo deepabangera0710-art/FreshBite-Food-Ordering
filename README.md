@@ -166,18 +166,18 @@ FreshBite/
 │   │
 │   └── README.md                           # Frontend directory reference documentation
 │
-├── stitch/                             
-│   ├── 01_home/                            # Home screen design specs & screenshots
-│   ├── 02_restaurant_listing/              # Restaurant listing design specs
-│   ├── 03_restaurant_menu/                 # Menu page design specs
-│   ├── 04_food_product_details/            # Product details design specs
-│   ├── 05_shopping_cart/                   # Shopping cart design specs
-│   ├── 06_checkout/                        # Checkout design specs
-│   ├── 07_user_account/                    # User account design specs
-│   ├── 08_login_register/                  # Authentication design specs
-│   ├── 09_about_us/                        # About Us design specs
-│   ├── 10_contact_us/                      # Contact Us design specs
-│   └── freshbite_aesthetics/               # Core color palettes and typography tokens
+├                           
+│   
+│  
+│   
+│  
+│   
+│   
+│   
+│   
+│  
+│   
+│   
 │
 └── README.md                               # Root project documentation & internship evaluation guide
 ```
